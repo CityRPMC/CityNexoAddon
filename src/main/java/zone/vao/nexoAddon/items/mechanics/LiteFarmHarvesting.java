@@ -31,7 +31,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * fired for each mature crop so LiteFarm remains responsible for protection checks,
  * level and permission requirements, rewards, commands, events, and replanting.</p>
  */
-public record LiteFarmHarvesting(int radius, int height, double cooldown, boolean lowerItemDurability) {
+public record LiteFarmHarvesting(int radius, int height, double cooldown, boolean lowerItemDurability,
+                                 boolean scaleDurabilityUsage) {
 
   public static boolean isLiteFarmHarvestingTool(String itemId) {
     if (itemId == null) return false;
@@ -70,7 +71,8 @@ public record LiteFarmHarvesting(int radius, int height, double cooldown, boolea
         cooldowns.put(player.getUniqueId(), now + (long) (mechanic.cooldown() * 1000L));
       }
       if (mechanic.lowerItemDurability()) {
-        tool.damage(harvested, player);
+        int damageAmount = mechanic.scaleDurabilityUsage() ? harvested : 1;
+        player.damageItemStack(EquipmentSlot.HAND, damageAmount);
       }
       player.swingMainHand();
     }

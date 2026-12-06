@@ -622,7 +622,8 @@ public class ItemConfigUtil {
     int height = Math.max(1, section.getInt("Mechanics.litefarm_harvesting.height", 1));
     double cooldown = Math.max(0.0, section.getDouble("Mechanics.litefarm_harvesting.cooldown", 0.0));
     boolean lowerItemDurability = section.getBoolean("Mechanics.litefarm_harvesting.lower_item_durability", true);
-    mechanic.setLiteFarmHarvesting(radius, height, cooldown, lowerItemDurability);
+    boolean scaleDurabilityUsage = section.getBoolean("Mechanics.litefarm_harvesting.scale_durability_usage", true);
+    mechanic.setLiteFarmHarvesting(radius, height, cooldown, lowerItemDurability, scaleDurabilityUsage);
   }
 
   private static void loadLiteFishSeafood(ConfigurationSection section, Mechanics mechanic) {

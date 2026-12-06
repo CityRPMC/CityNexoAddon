@@ -146,8 +146,9 @@ public class Mechanics {
     this.lifesteal = new Lifesteal(amount, cooldown);
   }
 
-  public void setLiteFarmHarvesting(int radius, int height, double cooldown, boolean lowerItemDurability) {
-    this.liteFarmHarvesting = new LiteFarmHarvesting(radius, height, cooldown, lowerItemDurability);
+  public void setLiteFarmHarvesting(int radius, int height, double cooldown, boolean lowerItemDurability,
+                                    boolean scaleDurabilityUsage) {
+    this.liteFarmHarvesting = new LiteFarmHarvesting(radius, height, cooldown, lowerItemDurability, scaleDurabilityUsage);
   }
 
   public void setLiteFishSeafood(String name, double durationSeconds, double bonusCatchChance,
